@@ -95,7 +95,17 @@
     p { margin: 0 0 1rem; }
     sup { font-size: 0.7em; }
     a { color: var(--accent); }
+    /* long display equations scroll sideways on narrow screens */
+    mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   </style>
+
+  <!-- MathJax renders the LaTeX in the abstract -->
+  <script>
+    MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 </head>
 <body>
   <main>
@@ -113,7 +123,7 @@
     </p>
 
     <!-- EDIT: change this date every time you replace paper.pdf -->
-    <p class="updated">Last updated: 3 December 2026</p>
+    <p class="updated">Last updated: 6 December 2026</p>
 
     <div class="links">
       <a class="primary" href="paper.pdf">PDF</a>
@@ -124,10 +134,14 @@
     </div>
 
     <h2>Abstract</h2>
-    <!-- EDIT: replace "To be added." with the final abstract
-         (plain text; no LaTeX rendering on this page) -->
+    <!-- EDIT: abstract. LaTeX math works here: $...$ inline, and
+         \begin{align*}...\end{align*} or \[...\] for display equations.
+         Write a literal less-than sign as \lt (or &lt;) and an ampersand as &amp;. -->
     <p>
-      To be added.
+      Best-of-$n$ sampling is a simple method for inference-time alignment in generative models that is often used in practice. Best-of-$n$ draws $n$ responses from a reference distribution $\pi_{ref}$ and chooses the response that achieves the highest reward. We show that the worst-case distortion of Best-of-$n$ sampling in the classical sense is unbounded from above, as Best-of-$n$ relies on sufficient coverage from the reference policy. To isolate the effect of aggregation from this effect, we compare the Best-of-$n$ sampling against an oracle that selects the highest utility response amongst the $n$ candidates. In a heterogeneous Bradley-Terry model with inverse temperature $\beta$, comparison distribution $\mu$ satisfying $\mu(x)\leq e^B\pi_{ref}(x)$ we prove a uniform bound on raw Best-of-$n$ aggregation distortion. Writing $T=\frac{e^B}{n}$ and $H_\beta(T)=\beta+\frac{T}{\beta}\log\left(1+\frac{\beta e^\beta}{T}\right). $ the worst-case rate is \begin{align*}
+    D^*=\Theta\left (\min(H_{\beta}(T), nH_{\beta}(T)^{1-1/n})\right)\quad(n\geq 2,\ \beta\geq 10).
+\end{align*}
+      For the upper bound we combine the Borda-score structure of the fitted reward with a parameterized bound relating oracle welfare to BoN welfare and mean utility under the comparison distribution. We bound the mean utility by considering groups of low-reward and high-reward responses separately. Finally, optimizing the bound parameter we obtain the upper bound. To prove the lower bound, we provide two instances of at most two user types and three responses.
     </p>
 
     <h2>Contact</h2>
